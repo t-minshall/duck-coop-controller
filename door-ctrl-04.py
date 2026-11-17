@@ -120,6 +120,7 @@ if section==9:
         #door is closed, but nothing can be moving yes ... still in initial start-up, so latch door
         init_controller.T6.on()     # Hard-latch on
         sys_state_local=init_controller.system_state()
+        elapsed_time=str(dt.datetime.now()-motion_start)
         message="Door fully closed in "+elapsed_time+" seconds, Hard-latch on"
         print(f"{message:<55} {sys_state_local} {direction} 5", end=print_end)
         if not sys_state_local[-18:]==sys_state_old[-18:]:
