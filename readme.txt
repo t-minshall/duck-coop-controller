@@ -436,7 +436,8 @@ Code generated from Claude, with the command prompt
 "yes" (to use a systemd service instead of a shell), then
 "update for a python script located at /home/duckie/duck-coop-controller"
 
-1) type "sudo nano door-ctrl.service", then enter the following lines:
+note:  step-0 can be skipped, since this file has already been created in the git-hub.  You just need to make sure to cd to the correct directory before executing step-1 (type ". dc.sh")
+0) type "sudo nano door-ctrl.service", then enter the following lines:
 # door-ctrl.service - runs the duck coop controller at boot and restarts it if it dies.
 #
 # INSTALL
@@ -478,7 +479,7 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 
-2) type the following lines at the command prompt:
+1) type the following lines at the command prompt:
 	sudo cp door-ctrl.service /etc/systemd/system/
 	sudo systemctl daemon-reload
 	sudo systemctl enable --now door-ctrl.service
