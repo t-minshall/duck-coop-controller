@@ -1,0 +1,40 @@
+# door-ctrl.service - runs the duck coop controller at boot and restarts it if it dies.
+#
+# INSTALL
+#   sudo cp door-ctrl.service /etc/systemd/system/door-ctrl.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now door-ctrl.service
+#
+# USEFUL COMMANDS
+#   sudo systemctl status door-ctrl      # is it running?
+#   journalctl -u door-ctrl -f           # live log (print output + errors)
+#   sudo systemctl restart door-ctrl     # restart manually
+#   sudo systemctl stop door-ctrl        # stop it (won't auto-restart)
+#   sudo systemctl disable door-ctrl     # don't start at boot
+#
+# If you previously set up the cron watchdog, remove it so the two don't fight:
+#   crontab -e   (delete the door-ctrl-watchdog.sh line)
+
+[Unit]
+Description=Duck coop door controller
+After=network-online.target
+Wants=network-online.target
+# Never give up retrying, even if it crashes repeatedly
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# For GPIO, a normal user in the "gpio" group usually works. If your script
+# needs root, delete the User= line.
+User=duckie
+WorkingDirectory=/home/duckie/duck-coop-controller
+# ASSUMPTION: the script is door-ctrl-04.py inside the duck-coop-controller folder.
+# If /home/duckie/duck-coop-controller is itself the script file, use:
+#   ExecStart=/usr/bin/python3 -u /home/duckie/duck-coop-controller
+# and set WorkingDirectory=/home/duckie
+ExecStart=/usr/bin/python3 -u /home/duckie/duck-coop-controller/door-ctrl-04.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
