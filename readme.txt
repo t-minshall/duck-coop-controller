@@ -483,5 +483,7 @@ WantedBy=multi-user.target
 	sudo cp door-ctrl.service /etc/systemd/system/
 	sudo systemctl daemon-reload
 	sudo systemctl enable --now door-ctrl.service
-	
 
+2) verify service is running by EITHER of these 2 lines:
+	sudo systemctl status door-ctrl
+	journalctl -u door-ctrl -f
